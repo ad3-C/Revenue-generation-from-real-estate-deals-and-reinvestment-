@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Jaipur Real Estate - Complete Stakeholder Decision Intelligence (60-Year Vision)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--primary:#667eea;--secondary:#764ba2;--success:#28a745;--warning:#ffc107;--danger:#dc3545;--info:#17a2b8;--dark:#2d3748;--light:#f8f9fa;--gold:#ffd700;--gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--decision-gradient:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);--risk-gradient:linear-gradient(135deg,#eb3349 0%,#f45c43 100%);--benefit-gradient:linear-gradient(135deg,#56ab2f 0%,#a8e063 100%);--skill-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);--timeline-gradient:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
+body{background:var(--gradient);min-height:100vh;padding:15px;color:#333}
+.container{max-width:1600px;margin:0 auto}
+header{text-align:center;color:white;padding:30px 20px;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,0.2);position:relative;overflow:hidden}
+header::before{content:'🎯';position:absolute;font-size:12rem;opacity:0.08;right:-30px;top:-40px;animation:float 10s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+header h1{font-size:2.3rem;margin-bottom:8px;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+header p{font-size:1rem;opacity:0.95;position:relative;z-index:1}
+.subtitle{font-size:0.85rem;margin-top:8px;opacity:0.8;font-style:italic;position:relative;z-index:1}
+.live-indicator{display:inline-block;padding:5px 14px;background:var(--success);color:white;border-radius:15px;font-size:0.75rem;margin-top:10px;animation:pulse 2s infinite;position:relative;z-index:1}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(40,167,69,0.7)}50%{opacity:0.8;box-shadow:0 0 0 10px rgba(40,167,69,0)}}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:white;padding:12px;border-radius:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer;border-top:3px solid var(--primary)}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+.stat-card .number{font-size:1.3rem;font-weight:bold;color:var(--primary)}
+.stat-card .label{color:#666;font-size:0.7rem;margin-top:3px}
+.stat-card.green{border-top-color:var(--success)}.stat-card.green .number{color:var(--success)}
+.stat-card.orange{border-top-color:#fd7e14}.stat-card.orange .number{color:#fd7e14}
+.stat-card.gold{border-top-color:var(--gold)}.stat-card.gold .number{color:#b8860b}
+.main-nav{background:white;padding:12px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow-x:auto}
+.nav-tabs{display:flex;gap:6px;min-width:max-content}
+.nav-tab{padding:9px 14px;background:var(--light);color:var(--dark);border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.8rem;font-weight:500;border:2px solid transparent;white-space:nowrap}
+.nav-tab:hover{background:#e9ecef;transform:translateY(-2px)}
+.nav-tab.active{background:var(--gradient);color:white;box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.nav-tab.decision{background:var(--decision-gradient);color:white}
+.nav-tab.decision.active{box-shadow:0 4px 12px rgba(17,153,142,0.6)}
+.nav-tab.skill{background:var(--skill-gradient);color:white}
+.nav-tab.skill.active{box-shadow:0 4px 12px rgba(245,87,108,0.6)}
+.nav-tab.timeline{background:var(--timeline-gradient);color:white}
+.nav-tab.timeline.active{box-shadow:0 4px 12px rgba(79,172,254,0.6)}
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.section-card{background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.section-card h2{color:var(--primary);margin-bottom:15px;font-size:1.4rem;border-bottom:2px solid #f0f0f0;padding-bottom:10px}
+.section-card h3{color:var(--dark);margin:18px 0 10px;font-size:1.1rem}
+.section-card.decision{background:linear-gradient(135deg,#f0fdf4,#fff);border:2px solid #10b981}
+.section-card.decision h2{color:#059669;border-bottom-color:#d1fae5}
+.decision-hero{background:var(--decision-gradient);color:white;padding:35px;border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.decision-hero::before{content:'🎯';position:absolute;font-size:20rem;opacity:0.1;right:-30px;top:-50px;animation:float 8s ease-in-out infinite}
+.decision-hero h2{color:white;font-size:2rem;margin-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.3);padding-bottom:10px;position:relative;z-index:1}
+.decision-hero .tagline{font-size:1.1rem;font-style:italic;opacity:0.95;margin-bottom:15px;position:relative;z-index:1}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
+.insight-card{background:white;padding:18px;border-radius:12px;border-left:5px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s}
+.insight-card:hover{transform:translateY(-3px);box-shadow:0 6px 15px rgba(0,0,0,0.12)}
+.insight-card.decision{border-left-color:#10b981}
+.insight-card.risk{border-left-color:#ef4444}
+.insight-card.benefit{border-left-color:#22c55e}
+.insight-card.skill{border-left-color:#f5576c}
+.insight-card.timeline{border-left-color:#4facfe}
+.insight-card h4{color:var(--dark);margin-bottom:8px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.insight-card .metric{font-size:1.3rem;font-weight:bold;margin:6px 0}
+.insight-card.decision .metric{color:#059669}
+.insight-card.risk .metric{color:#dc2626}
+.insight-card.benefit .metric{color:#16a34a}
+.insight-card.skill .metric{color:#f5576c}
+.insight-card.timeline .metric{color:#0284c7}
+.insight-card p{font-size:0.85rem;color:#555;line-height:1.6}
+.calculator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.calc-box{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);border-radius:15px;padding:20px}
+.calc-box.decision{background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
+.calc-box.skill{background:linear-gradient(135deg,#fff5f7,#ffe0e6)}
+.calc-box.timeline{background:linear-gradient(135deg,#f0f9ff,#e0f2fe)}
+.calc-box h3{color:var(--dark);margin-bottom:15px;text-align:center}
+.calc-input{margin-bottom:10px}
+.calc-input label{display:block;font-size:0.85rem;color:#555;margin-bottom:4px;font-weight:600}
+.calc-input input,.calc-input select{width:100%;padding:9px;border:2px solid #e0e0e0;border-radius:8px;font-size:0.9rem;background:white}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--primary)}
+.calc-btn{width:100%;padding:11px;background:var(--gradient);color:white;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;margin-top:8px;transition:all 0.3s}
+.calc-btn.decision{background:var(--decision-gradient)}
+.calc-btn.skill{background:var(--skill-gradient)}
+.calc-btn.timeline{background:var(--timeline-gradient)}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.calc-result{margin-top:12px;padding:12px;background:white;border-radius:10px;border-left:4px solid var(--success)}
+.calc-result.decision{border-left-color:#10b981}
+.calc-result.skill{border-left-color:#f5576c}
+.calc-result.timeline{border-left-color:#4facfe}
+.calc-result .big-number{font-size:1.5rem;font-weight:bold;color:var(--success)}
+.calc-result.decision .big-number{color:#059669}
+.calc-result.skill .big-number{color:#f5576c}
+.calc-result.timeline .big-number{color:#0284c7}
+.calc-result .detail{font-size:0.82rem;color:#666;margin:3px 0}
+.timeline-table{width:100%;border-collapse:collapse;margin:15px 0;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.timeline-table th{background:var(--gradient);color:white;padding:10px;text-align:left;font-size:0.85rem}
+.timeline-table td{padding:10px;border-bottom:1px solid #f0f0f0;font-size:0.85rem}
+.timeline-table tr:hover{background:#f8f9fa}
+.timeline-table .high-roi{background:#d4edda;font-weight:bold;color:#155724}
+.timeline-table .medium-roi{background:#fff3cd;color:#856404}
+.timeline-table .low-roi{background:#f8d7da;color:#721c24}
+.risk-benefit{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.risk-box{background:linear-gradient(135deg,#fef2f2,#fff);padding:18px;border-radius:12px;border:2px solid #ef4444}
+.risk-box h4{color:#dc2626;margin-bottom:10px}
+.benefit-box{background:linear-gradient(135deg,#f0fdf4,#fff);padding:18px;border-radius:12px;border:2px solid #22c55e}
+.benefit-box h4{color:#16a34a;margin-bottom:10px}
+.stakeholder-card{background:white;padding:18px;border-radius:12px;margin:12px 0;border-left:5px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.stakeholder-card h4{color:var(--primary);margin-bottom:10px;font-size:1.05rem}
+.stakeholder-card .recommendation{background:#f8f9fa;padding:12px;border-radius:8px;margin:8px 0;font-size:0.88rem;line-height:1.6}
+.compliance-box{background:linear-gradient(135deg,#eff6ff,#fff);padding:18px;border-radius:12px;border:2px solid #3b82f6;margin:15px 0}
+.compliance-box h4{color:#1d4ed8;margin-bottom:10px}
+.compliance-item{padding:8px;background:white;border-radius:6px;margin:6px 0;font-size:0.85rem;border-left:3px solid #3b82f6}
+.checklist{list-style:none;margin:12px 0}
+.checklist li{padding:8px 12px;background:#f8f9fa;margin-bottom:6px;border-radius:8px;border-left:3px solid var(--success);font-size:0.85rem;display:flex;align-items:center;gap:8px}
+.checklist li::before{content:'✅';font-size:1rem}
+.checklist li.warning{border-left-color:var(--warning)}.checklist li.warning::before{content:'⚠️'}
+.checklist li.critical{border-left-color:var(--danger)}.checklist li.critical::before{content:'🚨'}
+footer{text-align:center;color:white;padding:20px;margin-top:30px;opacity:0.9;font-size:0.82rem}
+@media(max-width:768px){
+header h1{font-size:1.5rem}
+.nav-tab{padding:7px 10px;font-size:0.75rem}
+.section-card{padding:15px}
+.decision-hero h2{font-size:1.4rem}
+.risk-benefit{grid-template-columns:1fr}
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>🎯 Complete Stakeholder Decision Intelligence</h1>
+<p>Skills-Based Calculators • 60-Year ROI Projections • Risk-Benefit Analysis • Legal-Ethical-Security Framework</p>
+<p class="subtitle">✨ "Informed decisions today, legacy wealth tomorrow - complete stakeholder intelligence" ✨</p>
+<div class="live-indicator">🔴 LIVE • December 09, 2026 • 60-Year Vision Framework 🇮🇳</div>
+</header>
+
+<div class="stats-bar">
+<div class="stat-card green"><div class="number">60 Yr</div><div class="label">Vision Horizon</div></div>
+<div class="stat-card"><div class="number">25+</div><div class="label">Skill Sets</div></div>
+<div class="stat-card gold"><div class="number">100x</div><div class="label">Max ROI</div></div>
+<div class="stat-card green"><div class="number">12</div><div class="label">Revenue Models</div></div>
+<div class="stat-card"><div class="number">100%</div><div class="label">Legal Compliant</div></div>
+<div class="stat-card green"><div class="number">A-Z</div><div class="label">All Stakeholders</div></div>
+</div>
+
+<div class="main-nav">
+<div class="nav-tabs">
+<div class="nav-tab decision active" data-tab="decision">🎯 Decision Framework</div>
+<div class="nav-tab skill" data-tab="skills">🎯 Skills Calculator</div>
+<div class="nav-tab timeline" data-tab="timeline">📅 60-Year Timeline</div>
+<div class="nav-tab" data-tab="riskbenefit">⚖️ Risk vs Benefit</div>
+<div class="nav-tab" data-tab="stakeholders">👥 Stakeholder Guide</div>
+<div class="nav-tab" data-tab="compliance">🛡️ Legal-Ethical-Security</div>
+<div class="nav-tab decision" data-tab="calculators">🧮 Advanced Calculators</div>
+</div>
+</div>
+
+<!-- DECISION FRAMEWORK -->
+<div id="tab-decision" class="tab-content active">
+<div class="decision-hero">
+<h2>🎯 Cognizant Decision Making Framework</h2>
+<div class="tagline">"Har faisla soch-samajh ke, data-driven, aur future-proof ho"</div>
+<p style="position:relative;z-index:1;line-height:1.7;opacity:0.95">Complete decision-making framework - skills assessment se lekar 60-year projections tak, risk analysis se lekar legal compliance tak. Har stakeholder ke liye customized recommendations.</p>
+</div>
+
+<div class="section-card decision">
+<h2>🎯 5-Step Decision Framework</h2>
+<div class="insight-grid">
+<div class="insight-card decision"><h4>📊 Step 1: Self-Assessment</h4><div class="metric">Know Yourself</div><p>Investment horizon, risk appetite, capital availability, skills level, goals assess karein. Skills Calculator use karein.</p></div>
+<div class="insight-card decision"><h4>🔍 Step 2: Market Analysis</h4><div class="metric">Know the Market</div><p>Current rates, historical growth, future projections, infrastructure plans, demand-supply gap. 60-Year Timeline check karein.</p></div>
+<div class="insight-card decision"><h4>⚖️ Step 3: Risk-Benefit Analysis</h4><div class="metric">Weigh Options</div><p>Market, regulatory, liquidity, execution, financial risks vs capital appreciation, rental income, tax benefits, leverage power.</p></div>
+<div class="insight-card decision"><h4>💰 Step 4: Financial Planning</h4><div class="metric">Calculate Returns</div><p>ROI, IRR, cash flow, break-even, exit strategy, tax implications. Advanced Calculators use karein.</p></div>
+<div class="insight-card decision"><h4>🛡️ Step 5: Legal-Ethical Compliance</h4><div class="metric">Stay Protected</div><p>RERA verification, title clearance, encumbrance, building approvals, tax compliance, privacy & security.</p></div>
+</div>
+
+<h3 style="margin-top:25px">🎯 Decision Matrix - Stakeholder-wise</h3>
+<table class="timeline-table">
+<thead><tr><th>Stakeholder Type</th><th>Best Strategy</th><th>Time Horizon</th><th>Expected ROI</th><th>Risk Level</th><th>Capital Required</th></tr></thead>
+<tbody>
+<tr><td>First-Time Buyer</td><td>End-use Residential</td><td>5-10 years</td><td class="high-roi">80-150%</td><td>Low</td><td>₹30-80 Lakh</td></tr>
+<tr><td>Small Investor</td><td>Rental + Appreciation</td><td>10-20 years</td><td class="high-roi">200-400%</td><td>Low-Med</td><td>₹50L-2Cr</td></tr>
+<tr><td>Medium Investor</td><td>Flipping + Portfolio</td><td>5-15 years</td><td class="high-roi">300-600%</td><td>Medium</td><td>₹2-10 Cr</td></tr>
+<tr><td>Developer</td><td>Land Development</td><td>3-7 years</td><td class="high-roi">40-60%/project</td><td>High</td><td>₹5-50 Cr</td></tr>
+<tr><td>NRI Investor</td><td>Premium Residential</td><td>10-30 years</td><td class="high-roi">400-800%</td><td>Low</td><td>₹1Cr+</td></tr>
+<tr><td>Commercial Investor</td><td>Office/Retail Leasing</td><td>15-30 years</td><td class="high-roi">500-1000%</td><td>Medium</td><td>₹2-20 Cr</td></tr>
+<tr><td>Land Speculator</td><td>Peripheral Land</td><td>10-30 years</td><td class="high-roi">1000-5000%</td><td>High</td><td>₹50L-5Cr</td></tr>
+<tr><td>Legacy Builder</td><td>Diversified Portfolio</td><td>30-60 years</td><td class="high-roi">5000-10000%</td><td>Low-Med</td><td>₹5Cr+</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- SKILLS CALCULATOR -->
+<div id="tab-skills" class="tab-content">
+<div class="section-card">
+<h2>🎯 Skills Assessment & Readiness Calculator</h2>
+<p style="color:#666;margin-bottom:15px">Apne skills assess karein aur jaanein ki aap kis type ke real estate ventures ke liye ready hain</p>
+
+<div class="calculator-grid">
+<div class="calc-box skill">
+<h3>🎯 Skills Readiness Assessment</h3>
+<div class="calc-input"><label>1. Market Knowledge (1-10)</label><input type="number" id="skillMarket" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>2. Financial Analysis Skills (1-10)</label><input type="number" id="skillFinancial" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>3. Legal Knowledge (1-10)</label><input type="number" id="skillLegal" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>4. Negotiation Skills (1-10)</label><input type="number" id="skillNegotiation" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>5. Network Strength (1-10)</label><input type="number" id="skillNetwork" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>6. Risk Tolerance (1-10)</label><input type="number" id="skillRisk" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>7. Capital Availability (₹ Lakhs)</label><input type="number" id="skillCapital" value="50"></div>
+<div class="calc-input"><label>8. Time Horizon (Years)</label><input type="number" id="skillTime" value="10"></div>
+<button class="calc-btn skill" onclick="calculateSkills()">🎯 Assess My Skills</button>
+<div class="calc-result skill" id="skillResult" style="display:none">
+<div class="detail">📊 Overall Skill Score:</div><div class="big-number" id="skillScore">0/100</div>
+<div class="detail">🎯 Skill Level:</div><div class="big-number" id="skillLevel">-</div>
+<div class="detail">💡 Recommended Strategies:</div><div id="skillRecommendations" style="font-size:0.85rem;color:#555;line-height:1.6;margin-top:8px"></div>
+<div class="detail">⚠️ Skill Gaps:</div><div id="skillGaps" style="font-size:0.85rem;color:#dc2626;line-height:1.6;margin-top:8px"></div>
+<div class="detail">🚀 Best Suited For:</div><div id="skillBestFor" style="font-size:0.85rem;color:#059669;line-height:1.6;margin-top:8px"></div>
+</div>
+</div>
+
+<div class="calc-box skill">
+<h3>🎯 Investment Readiness Score</h3>
+<div class="calc-input"><label>Monthly Income (₹)</label><input type="number" id="readinessIncome" value="100000"></div>
+<div class="calc-input"><label>Monthly Expenses (₹)</label><input type="number" id="readinessExpenses" value="50000"></div>
+<div class="calc-input"><label>Existing EMIs (₹)</label><input type="number" id="readinessEMI" value="0"></div>
+<div class="calc-input"><label>Emergency Fund (₹)</label><input type="number" id="readinessEmergency" value="300000"></div>
+<div class="calc-input"><label>Insurance Coverage (₹)</label><input type="number" id="readinessInsurance" value="1000000"></div>
+<button class="calc-btn skill" onclick="calculateReadiness()">🎯 Check Readiness</button>
+<div class="calc-result skill" id="readinessResult" style="display:none">
+<div class="detail">📊 Readiness Score:</div><div class="big-number" id="readinessScore">0/100</div>
+<div class="detail">💰 Max Investment Capacity:</div><div class="big-number" id="readinessCapacity">₹0</div>
+<div class="detail">📅 Recommended Timeline:</div><div class="big-number" id="readinessTimeline">-</div>
+<div class="detail">✅ Strengths:</div><div id="readinessStrengths" style="font-size:0.85rem;color:#059669;line-height:1.6;margin-top:8px"></div>
+<div class="detail">⚠️ Areas to Improve:</div><div id="readinessImprovements" style="font-size:0.85rem;color:#dc2626;line-height:1.6;margin-top:8px"></div>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top:25px">🎯 Skills Development Roadmap</h3>
+<div class="insight-grid">
+<div class="insight-card skill"><h4>📚 Beginner (Score 0-40)</h4><div class="metric">Foundation</div><p>Basic market knowledge, property valuation, legal basics. Start with rental properties, join groups, find mentor. Scale: ₹20-50L.</p></div>
+<div class="insight-card skill"><h4>🚀 Intermediate (41-70)</h4><div class="metric">Growth Phase</div><p>Advanced analysis, negotiation mastery, team building. Try flipping, commercial properties, joint ventures. Scale: ₹50L-2Cr.</p></div>
+<div class="insight-card skill"><h4>👑 Expert (71-100)</h4><div class="metric">Mastery</div><p>Market leadership, large-scale development, strategic partnerships. Land development, international diversification. Scale: ₹2Cr+.</p></div>
+</div>
+</div>
+</div>
+
+<!-- 60-YEAR TIMELINE -->
+<div id="tab-timeline" class="tab-content">
+<div class="section-card">
+<h2>📅 60-Year ROI Projection Timeline (1966-2086)</h2>
+<p style="color:#666;margin-bottom:15px">Past performance, current scenario, aur future projections - complete 60-year vision</p>
+
+<h3>📊 60-Year Growth Projection</h3>
+<table class="timeline-table">
+<thead><tr><th>Year</th><th>Period</th><th>Avg Rate/sqft</th><th>Growth from 2026</th><th>CAGR</th><th>₹50L → Value</th><th>₹1Cr → Value</th><th>Risk</th><th>Key Drivers</th></tr></thead>
+<tbody>
+<tr><td>1966</td><td>60 Yrs Before</td><td>₹75</td><td>-98.5%</td><td>N/A</td><td>₹2.5L</td><td>₹5L</td><td>Low</td><td>Foundation era</td></tr>
+<tr><td>1986</td><td>40 Yrs Before</td><td>₹250</td><td>-95%</td><td>N/A</td><td>₹8L</td><td>₹16L</td><td>Low</td><td>Expansion</td></tr>
+<tr><td>2006</td><td>20 Yrs Before</td><td>₹1,200</td><td>-75%</td><td>N/A</td><td>₹15L</td><td>₹30L</td><td>Low</td><td>Liberalization</td></tr>
+<tr><td>2016</td><td>10 Yrs Before</td><td>₹2,800</td><td>-42%</td><td>N/A</td><td>₹28L</td><td>₹56L</td><td>Low</td><td>Metro announcement</td></tr>
+<tr class="high-roi"><td><strong>2026</strong></td><td><strong>Present</strong></td><td><strong>₹4,850</strong></td><td><strong>Baseline</strong></td><td><strong>18.5%</strong></td><td><strong>₹50L</strong></td><td><strong>₹1Cr</strong></td><td>Low</td><td>Smart City</td></tr>
+<tr class="high-roi"><td>2031</td><td>+5 Years</td><td>₹9,500</td><td>+96%</td><td>14.5%</td><td>₹98L</td><td>₹1.96Cr</td><td>Low</td><td>Metro Phase 2</td></tr>
+<tr class="high-roi"><td>2036</td><td>+10 Years</td><td>₹18,000</td><td>+271%</td><td>14%</td><td>₹1.85Cr</td><td>₹3.7Cr</td><td>Low</td><td>Expressway era</td></tr>
+<tr class="high-roi"><td>2046</td><td>+20 Years</td><td>₹55,000</td><td>+1034%</td><td>13%</td><td>₹5.67Cr</td><td>₹11.34Cr</td><td>Med</td><td>Global city</td></tr>
+<tr class="high-roi"><td>2056</td><td>+30 Years</td><td>₹1,40,000</td><td>+2786%</td><td>12%</td><td>₹14.43Cr</td><td>₹28.86Cr</td><td>Med</td><td>Developed economy</td></tr>
+<tr class="high-roi"><td>2066</td><td>+40 Years</td><td>₹3,20,000</td><td>+6497%</td><td>11.5%</td><td>₹33.48Cr</td><td>₹66.96Cr</td><td>Med</td><td>Tech superpower</td></tr>
+<tr class="high-roi"><td>2076</td><td>+50 Years</td><td>₹6,50,000</td><td>+13302%</td><td>11%</td><td>₹67.51Cr</td><td>₹1.35Cr</td><td>Med</td><td>Mega city</td></tr>
+<tr class="high-roi"><td>2086</td><td>+60 Years</td><td>₹12,00,000</td><td>+24642%</td><td>10.5%</td><td>₹123.7Cr</td><td>₹247.4Cr</td><td>Low</td><td>Legacy century</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:25px">📊 Zone-wise 60-Year Projections</h3>
+<table class="timeline-table">
+<thead><tr><th>Zone</th><th>2026 Rate</th><th>2036 Rate</th><th>2056 Rate</th><th>2086 Rate</th><th>60-Yr ROI</th><th>Risk</th><th>Best For</th></tr></thead>
+<tbody>
+<tr class="high-roi"><td>Jagatpura (8km)</td><td>₹6,800</td><td>₹22,000</td><td>₹1,60,000</td><td>₹35L/sqft</td><td>5044%</td><td>Low</td><td>IT professionals</td></tr>
+<tr class="high-roi"><td>Delhi Road (18km)</td><td>₹4,100</td><td>₹15,000</td><td>₹1,20,000</td><td>₹28L/sqft</td><td>6756%</td><td>Med</td><td>Long-term investors</td></tr>
+<tr class="high-roi"><td>Airport Zone (13km)</td><td>₹5,500</td><td>₹18,000</td><td>₹1,40,000</td><td>₹32L/sqft</td><td>5454%</td><td>Low</td><td>Commercial investors</td></tr>
+<tr class="high-roi"><td>Kotputli (45km)</td><td>₹2,200</td><td>₹9,000</td><td>₹80,000</td><td>₹18L/sqft</td><td>3536%</td><td>Med</td><td>Land speculators</td></tr>
+<tr class="high-roi"><td>C-Scheme (2km)</td><td>₹15,000</td><td>₹45,000</td><td>₹2,80,000</td><td>₹65L/sqft</td><td>1767%</td><td>Low</td><td>Premium buyers</td></tr>
+<tr class="high-roi"><td>Satellite Towns (50km+)</td><td>₹1,200</td><td>₹5,500</td><td>₹50,000</td><td>₹12L/sqft</td><td>4067%</td><td>High</td><td>High-risk investors</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:25px">🎯 60-Year Investment Calculator</h3>
+<div class="calculator-grid">
+<div class="calc-box timeline">
+<h3>📅 60-Year Projection Calculator</h3>
+<div class="calc-input"><label>Investment Amount (₹)</label><input type="number" id="proj60Invest" value="5000000"></div>
+<div class="calc-input"><label>Location Zone</label>
+<select id="proj60Zone">
+<option value="10.5">Prime City (0-10km) - 10.5% CAGR</option>
+<option value="12">Inner Ring (10-20km) - 12% CAGR</option>
+<option value="13" selected>Middle Ring (20-35km) - 13% CAGR</option>
+<option value="14">Outer Ring (35-50km) - 14% CAGR</option>
+<option value="15">Satellite (50km+) - 15% CAGR</option>
+</select></div>
+<div class="calc-input"><label>Time Period (Years)</label><input type="number" id="proj60Years" value="60"></div>
+<button class="calc-btn timeline" onclick="calculate60Year()">📅 Calculate 60-Year Projection</button>
+<div class="calc-result timeline" id="proj60Result" style="display:none">
+<div class="detail">💰 10-Year Value:</div><div class="big-number" id="proj60Y10">₹0</div>
+<div class="detail">💰 20-Year Value:</div><div class="big-number" id="proj60Y20">₹0</div>
+<div class="detail">💰 30-Year Value:</div><div class="big-number" id="proj60Y30">₹0</div>
+<div class="detail">💰 40-Year Value:</div><div class="big-number" id="proj60Y40">₹0</div>
+<div class="detail">💰 50-Year Value:</div><div class="big-number" id="proj60Y50">₹0</div>
+<div class="detail">💰 60-Year Value:</div><div class="big-number" id="proj60Y60">₹0</div>
+<div class="detail">📈 Total ROI:</div><div class="big-number" id="proj60ROI">0%</div>
+<div class="detail">🎯 Wealth Multiplier:</div><div class="big-number" id="proj60Multiplier">0x</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- RISK VS BENEFIT -->
+<div id="tab-riskbenefit" class="tab-content">
+<div class="section-card">
+<h2>⚖️ Risk vs Benefit Analysis - Clear Decision Making</h2>
+
+<div class="risk-benefit">
+<div class="risk-box">
+<h4>⚠️ RISKS - What Can Go Wrong</h4>
+<div class="insight-card risk" style="margin:10px 0"><h4>📉 Market Risk</h4><div class="metric">Medium-High</div><p>Property prices can stagnate or decline during economic downturns. Jaipur saw 15% dip during 2020-22 pandemic.</p></div>
+<div class="insight-card risk" style="margin:10px 0"><h4>📋 Regulatory Risk</h4><div class="metric">Medium</div><p>Policy changes, RERA amendments, tax law changes can impact returns. Stay updated with notifications.</p></div>
+<div class="insight-card risk" style="margin:10px 0"><h4>💧 Liquidity Risk</h4><div class="metric">Medium-High</div><p>Real estate is illiquid. Selling can take 3-12 months. Emergency quick sale = lower price.</p></div>
+<div class="insight-card risk" style="margin:10px 0"><h4>🏗️ Execution Risk</h4><div class="metric">High (developers)</div><p>Construction delays, cost overruns, builder defaults. Choose RERA-registered projects only.</p></div>
+<div class="insight-card risk" style="margin:10px 0"><h4>💰 Financial Risk</h4><div class="metric">Medium</div><p>Loan default, interest rate hikes. Keep EMI < 40% income. Maintain emergency fund.</p></div>
+</div>
+
+<div class="benefit-box">
+<h4>✅ BENEFITS - What Can Go Right</h4>
+<div class="insight-card benefit" style="margin:10px 0"><h4>📈 Capital Appreciation</h4><div class="metric">15-25% CAGR</div><p>Jaipur delivered 18.5% avg CAGR over 10 years. Prime areas 22-25%. Beats inflation significantly.</p></div>
+<div class="insight-card benefit" style="margin:10px 0"><h4>💵 Rental Income</h4><div class="metric">2.5-9% Yield</div><p>Residential: 2.5-3.5% | Commercial: 6-9%. Steady monthly income. Rents increase 5-8% annually.</p></div>
+<div class="insight-card benefit" style="margin:10px 0"><h4>🛡️ Inflation Hedge</h4><div class="metric">Beats Inflation</div><p>Real estate consistently beats inflation (5.8% avg). Protects purchasing power long-term.</p></div>
+<div class="insight-card benefit" style="margin:10px 0"><h4>💰 Tax Benefits</h4><div class="metric">₹5.5L/yr Save</div><p>Section 80C (₹1.5L) + 24 (₹2L) + 80EEA (₹1.5L) + 30% deduction. Significant tax savings.</p></div>
+<div class="insight-card benefit" style="margin:10px 0"><h4>🏦 Leverage Power</h4><div class="metric">80% Bank Money</div><p>₹20L down → ₹1Cr property. Appreciation on full ₹1Cr. Amplifies returns significantly.</p></div>
+<div class="insight-card benefit" style="margin:10px 0"><h4>👑 Legacy Creation</h4><div class="metric">Generational</div><p>Pass on to children, grandchildren. 60-year horizon = 100x+ wealth. Family security.</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:25px">⚖️ Risk-Benefit Matrix</h3>
+<table class="timeline-table">
+<thead><tr><th>Investment Type</th><th>Risk Level</th><th>Expected Return</th><th>Time Horizon</th><th>Liquidity</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td>Prime Residential (0-10km)</td><td>Low</td><td class="high-roi">15-18% CAGR</td><td>5-10 years</td><td>Medium</td><td class="high-roi">Conservative investors</td></tr>
+<tr><td>Middle Ring (10-25km)</td><td>Low-Med</td><td class="high-roi">18-22% CAGR</td><td>7-15 years</td><td>Medium</td><td class="high-roi">Balanced portfolio</td></tr>
+<tr><td>Outer Ring (25-50km)</td><td>Medium</td><td class="high-roi">22-28% CAGR</td><td>10-20 years</td><td>Low</td><td class="high-roi">Growth seekers</td></tr>
+<tr><td>Satellite Towns (50km+)</td><td>High</td><td class="high-roi">28-35% CAGR</td><td>15-30 years</td><td>Very Low</td><td>High-risk investors</td></tr>
+<tr><td>Commercial Properties</td><td>Medium</td><td class="high-roi">6-9% Rental + 15% Appr.</td><td>10-20 years</td><td>Low</td><td class="high-roi">Income seekers</td></tr>
+<tr><td>Land Development</td><td>Very High</td><td class="high-roi">40-60% per project</td><td>3-7 years</td><td>Very Low</td><td>Experienced developers</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:25px">🎯 Risk Mitigation Strategies</h3>
+<div class="insight-grid">
+<div class="insight-card decision"><h4>🛡️ Diversification</h4><div class="metric">Don't Put All Eggs</div><p>Multiple properties (3-5), different locations, different types, different timelines, international diversification.</p></div>
+<div class="insight-card decision"><h4>💰 Financial Safety</h4><div class="metric">Protect Downside</div><p>EMI < 40% income, emergency fund (6 months), insurance coverage, avoid over-leverage, cash reserves.</p></div>
+<div class="insight-card decision"><h4>📋 Legal Protection</h4><div class="metric">Stay Compliant</div><p>RERA-registered only, title verification (30-year), encumbrance certificate, proper documentation, legal expert.</p></div>
+<div class="insight-card decision"><h4>🔍 Due Diligence</h4><div class="metric">Research Deeply</div><p>Builder track record (5+ years), past project delivery, financial health, customer reviews, multiple site visits.</p></div>
+<div class="insight-card decision"><h4>📊 Market Timing</h4><div class="metric">Buy Low, Sell High</div><p>Buy during slowdowns, avoid FOMO, long-term horizon (10+ years), ignore short-term volatility, focus on fundamentals.</p></div>
+<div class="insight-card decision"><h4>🎓 Continuous Learning</h4><div class="metric">Stay Updated</div><p>Market trends, policy changes, expert network, seminars/conferences, industry reports.</p></div>
+</div>
+</div>
+</div>
+
+<!-- STAKEHOLDER GUIDE -->
+<div id="tab-stakeholders" class="tab-content">
+<div class="section-card">
+<h2>👥 Complete Stakeholder Guide - Customized Recommendations</h2>
+
+<div class="stakeholder-card">
+<h4>🏠 First-Time Home Buyer</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Age 25-35, Income ₹50K-1.5L/month, Budget ₹30-80 Lakh<br>
+<strong>Strategy:</strong> End-use residential in 10-20km zone (Jagatpura, Ajmer Road)<br>
+<strong>Timeline:</strong> 5-10 years | <strong>ROI:</strong> 80-150% | <strong>Risk:</strong> Low<br>
+<strong>Action Steps:</strong> Pre-approved loan → RERA projects → 2-3 BHK → Connectivity priority → Negotiate 10-15%<br>
+<strong>Key Tip:</strong> EMI < 40% income. Focus on end-use, not investment.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>💼 Small Investor (₹50L-2Cr)</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Age 30-45, Income ₹1-3L/month, Budget ₹50L-2Cr<br>
+<strong>Strategy:</strong> Rental + Appreciation combo in 10-25km zone<br>
+<strong>Timeline:</strong> 10-20 years | <strong>ROI:</strong> 200-400% | <strong>Risk:</strong> Low-Medium<br>
+<strong>Action Steps:</strong> 2-3 properties → Mix residential + commercial → High rental yield areas → 70-80% loan → Reinvest rental<br>
+<strong>Key Tip:</strong> Cash flow positive properties. Screen tenants carefully.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>🚀 Medium Investor (₹2-10Cr)</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Age 35-50, Income ₹3-10L/month, Budget ₹2-10Cr<br>
+<strong>Strategy:</strong> Flipping + Portfolio in multiple zones<br>
+<strong>Timeline:</strong> 5-15 years | <strong>ROI:</strong> 300-600% | <strong>Risk:</strong> Medium<br>
+<strong>Action Steps:</strong> 5-10 properties → Flipping (1-2/year) → Commercial → Joint ventures → Professional team<br>
+<strong>Key Tip:</strong> Hire property manager. Use CRM. Network with builders.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>🏗️ Developer/Builder</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Experience 5+ years, Capital ₹5-50Cr<br>
+<strong>Strategy:</strong> Land development, apartment projects<br>
+<strong>Timeline:</strong> 3-7 years/project | <strong>ROI:</strong> 40-60%/project | <strong>Risk:</strong> High<br>
+<strong>Action Steps:</strong> Emerging corridors land → All approvals → Strong team → Pre-sell 30-40% → Quality delivery<br>
+<strong>Key Tip:</strong> Start small, scale gradually. Maintain cash reserves. Build reputation.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>🌍 NRI Investor</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Living abroad, Budget ₹1Cr+, Long-term<br>
+<strong>Strategy:</strong> Premium residential + commercial in prime locations<br>
+<strong>Timeline:</strong> 10-30 years | <strong>ROI:</strong> 400-800% | <strong>Risk:</strong> Low<br>
+<strong>Action Steps:</strong> LRS scheme ($250K/year) → Power of attorney → RERA reputed builders → Property management → Annual visit<br>
+<strong>Key Tip:</strong> Tier-1 cities focus. NRI-specific home loans (better rates).
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>🏢 Commercial Investor</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Budget ₹2-20Cr, Income-focused<br>
+<strong>Strategy:</strong> Office spaces, retail, warehousing<br>
+<strong>Timeline:</strong> 15-30 years | <strong>ROI:</strong> 500-1000% | <strong>Risk:</strong> Medium<br>
+<strong>Action Steps:</strong> IT parks, malls, high streets → Long-term leases (5-9 yrs) → Corporate tenants → Prime locations<br>
+<strong>Key Tip:</strong> Higher rental yield than residential. Location is everything.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>🌾 Land Speculator</h4>
+<div class="recommendation">
+<strong>Profile:</strong> High risk appetite, Budget ₹50L-5Cr, Long-term<br>
+<strong>Strategy:</strong> Peripheral land (35-100km from center)<br>
+<strong>Timeline:</strong> 15-30 years | <strong>ROI:</strong> 1000-5000% | <strong>Risk:</strong> High<br>
+<strong>Action Steps:</strong> Future growth corridors → Agricultural land (cheaper) → Wait for NA conversion → Monitor infrastructure → Exit on development<br>
+<strong>Key Tip:</strong> Very high risk, very high reward. Requires 15+ years patience.
+</div>
+</div>
+
+<div class="stakeholder-card">
+<h4>👑 Legacy Builder (₹5Cr+)</h4>
+<div class="recommendation">
+<strong>Profile:</strong> Age 40+, Budget ₹5Cr+, 30-60 year horizon<br>
+<strong>Strategy:</strong> Diversified portfolio + development<br>
+<strong>Timeline:</strong> 30-60 years | <strong>ROI:</strong> 5000-10000% | <strong>Risk:</strong> Low-Medium<br>
+<strong>Action Steps:</strong> 20-50 properties → Mix types → Geographic diversification → Family trust/HUF → Succession plan<br>
+<strong>Key Tip:</strong> Think in decades. Build systems, not just assets. Professional management.
+</div>
+</div>
+</div>
+</div>
+
+<!-- LEGAL-ETHICAL-SECURITY -->
+<div id="tab-compliance" class="tab-content">
+<div class="section-card">
+<h2>🛡️ Legal, Ethical, Privacy & Security Framework</h2>
+
+<div class="compliance-box">
+<h4>⚖️ Legal Compliance Checklist</h4>
+<div class="compliance-item">✅ RERA Registration - Verify on rera.rajasthan.gov.in</div>
+<div class="compliance-item">✅ Title Verification - 30-year title search, encumbrance certificate</div>
+<div class="compliance-item">✅ Building Approvals - JDA/RERA approval, building plan sanction</div>
+<div class="compliance-item">✅ Land Use Certificate - Confirm residential/commercial/industrial zone</div>
+<div class="compliance-item">✅ NOC Certificates - Fire, water, electricity, environment</div>
+<div class="compliance-item">✅ Tax Compliance - Stamp duty, registration, GST (if applicable)</div>
+<div class="compliance-item">✅ Loan Documentation - Proper loan agreement, mortgage registration</div>
+<div class="compliance-item">✅ Sale Agreement - Detailed agreement with all terms</div>
+<div class="compliance-item">✅ Possession Letter - Original possession letter from builder</div>
+<div class="compliance-item">✅ Occupancy Certificate - Final OC from authorities</div>
+</div>
+
+<div class="compliance-box">
+<h4>🤝 Ethical Practices Framework</h4>
+<div class="compliance-item">✅ Transparency - Disclose all material facts</div>
+<div class="compliance-item">✅ Fair Pricing - No artificial inflation, no black money</div>
+<div class="compliance-item">✅ Quality Assurance - Deliver promised quality</div>
+<div class="compliance-item">✅ Timely Delivery - Honor commitment dates</div>
+<div class="compliance-item">✅ Customer Service - Responsive to queries</div>
+<div class="compliance-item">✅ No Misrepresentation - Accurate marketing</div>
+<div class="compliance-item">✅ Fair Dealings - No discrimination</div>
+<div class="compliance-item">✅ Environmental Responsibility - Green building norms</div>
+<div class="compliance-item">✅ Community Impact - Positive contribution</div>
+<div class="compliance-item">✅ Professional Conduct - Integrity, honesty</div>
+</div>
+
+<div class="compliance-box">
+<h4>🔒 Privacy & Data Security</h4>
+<div class="compliance-item">✅ Data Protection - Secure storage (Aadhaar, PAN, financial)</div>
+<div class="compliance-item">✅ Consent-Based Sharing - Explicit consent before sharing</div>
+<div class="compliance-item">✅ Encryption - For sensitive data</div>
+<div class="compliance-item">✅ Access Control - Authorized personnel only</div>
+<div class="compliance-item">✅ Data Retention - Keep only as long as necessary</div>
+<div class="compliance-item">✅ Privacy Policy - Clear policy on website/app</div>
+<div class="compliance-item">✅ GDPR Compliance - For international clients</div>
+<div class="compliance-item">✅ Secure Transactions - Secure payment gateways</div>
+<div class="compliance-item">✅ Regular Audits - Security audits periodically</div>
+<div class="compliance-item">✅ Breach Protocol - Data breach response plan</div>
+</div>
+
+<div class="compliance-box">
+<h4>🛡️ Security Measures</h4>
+<div class="compliance-item">✅ Physical Security - CCTV, guards, access control</div>
+<div class="compliance-item">✅ Document Security - Originals in safe, digital backups</div>
+<div class="compliance-item">✅ Financial Security - Separate business & personal accounts</div>
+<div class="compliance-item">✅ Cyber Security - Strong passwords, 2FA, antivirus</div>
+<div class="compliance-item">✅ Legal Security - Proper contracts, legal consultation</div>
+<div class="compliance-item">✅ Insurance Coverage - Property, title, liability insurance</div>
+<div class="compliance-item">✅ Fraud Prevention - Verify all parties</div>
+<div class="compliance-item">✅ Dispute Resolution - Clear mechanism in contracts</div>
+<div class="compliance-item">✅ Emergency Plan - Contingency plans</div>
+<div class="compliance-item">✅ Regular Review - Quarterly security review</div>
+</div>
+
+<h3 style="margin-top:25px">📋 Complete Compliance Checklist</h3>
+<ul class="checklist">
+<li>✅ RERA registration verified</li>
+<li>✅ Title search completed (30 years)</li>
+<li>✅ Encumbrance certificate obtained</li>
+<li>✅ Building plan approved</li>
+<li>✅ All NOCs collected</li>
+<li>✅ Stamp duty paid</li>
+<li>✅ Registration completed</li>
+<li>✅ Loan documentation proper</li>
+<li>✅ Sale agreement signed</li>
+<li>✅ Possession letter received</li>
+<li>✅ Occupancy certificate obtained</li>
+<li>✅ Property insurance taken</li>
+<li>✅ Nominee appointed</li>
+<li>✅ Will updated (if applicable)</li>
+<li>✅ Tax planning done</li>
+<li class="warning">⚠️ Avoid benami transactions</li>
+<li class="warning">⚠️ No black money dealings</li>
+<li class="critical">🚨 Verify builder track record</li>
+<li class="critical">🚨 Check for pending litigations</li>
+</ul>
+</div>
+</div>
+
+<!-- ADVANCED CALCULATORS -->
+<div id="tab-calculators" class="tab-content">
+<div class="section-card">
+<h2>🧮 Advanced Decision-Making Calculators</h2>
+
+<div class="calculator-grid">
+<div class="calc-box decision">
+<h3>🎯 ROI Comparison Calculator</h3>
+<div class="calc-input"><label>Investment Amount (₹)</label><input type="number" id="roiCompareInvest" value="5000000"></div>
+<div class="calc-input"><label>Option 1: CAGR (%)</label><input type="number" id="roiCompare1" value="18" step="0.5"></div>
+<div class="calc-input"><label>Option 2: CAGR (%)</label><input type="number" id="roiCompare2" value="12" step="0.5"></div>
+<div class="calc-input"><label>Time Period (Years)</label><input type="number" id="roiCompareYears" value="10"></div>
+<button class="calc-btn decision" onclick="calculateROICompare()">🎯 Compare ROI</button>
+<div class="calc-result decision" id="roiCompareResult" style="display:none">
+<div class="detail">💰 Option 1 Final Value:</div><div class="big-number" id="roiCompare1Final">₹0</div>
+<div class="detail">💰 Option 2 Final Value:</div><div class="big-number" id="roiCompare2Final">₹0</div>
+<div class="detail">📊 Difference:</div><div class="big-number" id="roiCompareDiff">₹0</div>
+<div class="detail">🏆 Better Option:</div><div class="big-number" id="roiCompareWinner">-</div>
+</div>
+</div>
+
+<div class="calc-box decision">
+<h3>⚖️ Risk-Adjusted Return Calculator</h3>
+<div class="calc-input"><label>Expected Return (%)</label><input type="number" id="riskReturn" value="18" step="0.5"></div>
+<div class="calc-input"><label>Risk-Free Rate (%)</label><input type="number" id="riskFree" value="6" step="0.1"></div>
+<div class="calc-input"><label>Risk Level (1-10)</label><input type="number" id="riskLevel" min="1" max="10" value="5"></div>
+<div class="calc-input"><label>Investment Amount (₹)</label><input type="number" id="riskInvest" value="5000000"></div>
+<button class="calc-btn decision" onclick="calculateRiskAdjusted()">⚖️ Calculate Risk-Adjusted</button>
+<div class="calc-result decision" id="riskResult" style="display:none">
+<div class="detail">📊 Sharpe Ratio:</div><div class="big-number" id="sharpeRatio">0</div>
+<div class="detail">⚖️ Risk-Adjusted Return:</div><div class="big-number" id="riskAdjustedReturn">0%</div>
+<div class="detail">💰 Risk-Adjusted Value:</div><div class="big-number" id="riskAdjustedValue">₹0</div>
+<div class="detail">🎯 Investment Grade:</div><div class="big-number" id="investmentGrade">-</div>
+</div>
+</div>
+
+<div class="calc-box decision">
+<h3>💰 Stakeholder-Specific ROI</h3>
+<div class="calc-input"><label>Stakeholder Type</label>
+<select id="stakeholderType">
+<option value="first-time">First-Time Buyer (15% CAGR)</option>
+<option value="small">Small Investor (20% CAGR)</option>
+<option value="medium" selected>Medium Investor (22% CAGR)</option>
+<option value="developer">Developer (40% per project)</option>
+<option value="nri">NRI Investor (22% CAGR)</option>
+<option value="commercial">Commercial Investor (18% CAGR)</option>
+<option value="speculator">Land Speculator (30% CAGR)</option>
+<option value="legacy">Legacy Builder (18% CAGR)</option>
+</select></div>
+<div class="calc-input"><label>Investment Amount (₹)</label><input type="number" id="stakeholderInvest" value="5000000"></div>
+<div class="calc-input"><label>Hold Period (Years)</label><input type="number" id="stakeholderYears" value="10"></div>
+<button class="calc-btn decision" onclick="calculateStakeholderROI()">💰 Calculate Stakeholder ROI</button>
+<div class="calc-result decision" id="stakeholderResult" style="display:none">
+<div class="detail">💰 Final Value:</div><div class="big-number" id="stakeholderFinal">₹0</div>
+<div class="detail">📈 Total Profit:</div><div class="big-number" id="stakeholderProfit">₹0</div>
+<div class="detail">🎯 ROI Multiple:</div><div class="big-number" id="stakeholderMultiple">0x</div>
+<div class="detail">📊 Annual Return:</div><div class="big-number" id="stakeholderAnnual">0%</div>
+<div class="detail">⚠️ Risk Level:</div><div class="big-number" id="stakeholderRisk">-</div>
+</div>
+</div>
+
+<div class="calc-box decision">
+<h3>🏦 Leverage Impact Calculator</h3>
+<div class="calc-input"><label>Property Value (₹)</label><input type="number" id="leverageProperty" value="10000000"></div>
+<div class="calc-input"><label>Down Payment (₹)</label><input type="number" id="leverageDown" value="2000000"></div>
+<div class="calc-input"><label>Loan Interest Rate (%)</label><input type="number" id="leverageRate" value="8.5" step="0.1"></div>
+<div class="calc-input"><label>Property Appreciation (%)</label><input type="number" id="leverageAppr" value="15" step="0.5"></div>
+<div class="calc-input"><label>Hold Period (Years)</label><input type="number" id="leverageYears" value="10"></div>
+<button class="calc-btn decision" onclick="calculateLeverage()">🏦 Calculate Leverage Impact</button>
+<div class="calc-result decision" id="leverageResult" style="display:none">
+<div class="detail">💰 Property Value (Future):</div><div class="big-number" id="leverageFutureValue">₹0</div>
+<div class="detail">💵 Total Interest Paid:</div><div class="big-number" id="leverageTotalInterest">₹0</div>
+<div class="detail">📈 Net Profit:</div><div class="big-number" id="leverageNetProfit">₹0</div>
+<div class="detail">🎯 ROI on Down Payment:</div><div class="big-number" id="leverageROI">0%</div>
+<div class="detail">🏆 Leverage Multiplier:</div><div class="big-number" id="leverageMultiplier">0x</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Complete Stakeholder Decision Intelligence Platform | 60-Year Vision Framework</p>
+<p style="margin-top:8px">🎯 "Informed decisions today, legacy wealth tomorrow" 🎯</p>
+<p style="margin-top:8px;font-size:0.72rem;opacity:0.7">⚠️ Disclaimer: All calculations are estimates. Consult financial & legal experts before investment.</p>
+</footer>
+</div>
+
+<script>
+// TAB NAVIGATION
+document.querySelectorAll('.nav-tab').forEach(tab=>{
+tab.addEventListener('click',function(){
+document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+this.classList.add('active');
+document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+});
+
+// FORMAT CURRENCY
+function formatCurrency(num){
+if(num>=10000000)return '₹'+(num/10000000).toFixed(2)+' Cr';
+if(num>=100000)return '₹'+(num/100000).toFixed(2)+' Lakh';
+return '₹'+Math.round(num).toLocaleString('en-IN');
+}
+
+// SKILLS CALCULATOR
+function calculateSkills(){
+const market=parseInt(document.getElementById('skillMarket').value);
+const financial=parseInt(document.getElementById('skillFinancial').value);
+const legal=parseInt(document.getElementById('skillLegal').value);
+const negotiation=parseInt(document.getElementById('skillNegotiation').value);
+const network=parseInt(document.getElementById('skillNetwork').value);
+const risk=parseInt(document.getElementById('skillRisk').value);
+const capital=parseFloat(document.getElementById('skillCapital').value);
+const time=parseInt(document.getElementById('skillTime').value);
+
+const skillScore=((market+financial+legal+negotiation+network+risk)/60)*70;
+let capitalScore=0;
+if(capital>=500)capitalScore=30;
+else if(capital>=200)capitalScore=25;
+else if(capital>=100)capitalScore=20;
+else if(capital>=50)capitalScore=15;
+else if(capital>=20)capitalScore=10;
+else capitalScore=5;
+
+let timeScore=0;
+if(time>=30)timeScore=30;
+else if(time>=20)timeScore=25;
+else if(time>=10)timeScore=20;
+else if(time>=5)timeScore=15;
+else timeScore=10;
+
+const totalScore=Math.min(100,Math.round(skillScore+capitalScore*0.15+timeScore*0.15));
+
+let level='',recommendations='',gaps='',bestFor='';
+if(totalScore>=71){
+level='👑 Expert Level';
+recommendations='• Land development projects<br>• Large-scale investments (₹2Cr+)<br>• Build development company<br>• International diversification<br>• Mentor others';
+gaps='• Minimal - focus on scaling and delegation';
+bestFor='• Developer/Builder<br>• Legacy Builder<br>• Large Commercial Investor';
+}else if(totalScore>=41){
+level='🚀 Intermediate Level';
+recommendations='• Property flipping (1-2/year)<br>• Build portfolio (3-5 properties)<br>• Explore commercial properties<br>• Joint ventures<br>• Scale to ₹50L-2Cr';
+gaps='• Advanced market analysis<br>• Team building skills<br>• Large deal negotiation';
+bestFor='• Medium Investor<br>• NRI Investor<br>• Commercial Investor';
+}else{
+level='📚 Beginner Level';
+recommendations='• Start with rental property<br>• Join real estate groups<br>• Take online courses<br>• Find a mentor<br>• Start small (₹20-50L)';
+gaps='• Market knowledge<br>• Financial analysis<br>• Legal understanding<br>• Network building';
+bestFor='• First-Time Buyer<br>• Small Investor<br>• Learning phase';
+}
+
+document.getElementById('skillScore').textContent=totalScore+'/100';
+document.getElementById('skillLevel').textContent=level;
+document.getElementById('skillRecommendations').innerHTML=recommendations;
+document.getElementById('skillGaps').innerHTML=gaps;
+document.getElementById('skillBestFor').innerHTML=bestFor;
+document.getElementById('skillResult').style.display='block';
+}
+
+// READINESS CALCULATOR
+function calculateReadiness(){
+const income=parseFloat(document.getElementById('readinessIncome').value);
+const expenses=parseFloat(document.getElementById('readinessExpenses').value);
+const emi=parseFloat(document.getElementById('readinessEMI').value);
+const emergency=parseFloat(document.getElementById('readinessEmergency').value);
+const insurance=parseFloat(document.getElementById('readinessInsurance').value);
+
+const savings=income-expenses-emi;
+const savingsRate=(savings/income)*100;
+const emergencyMonths=emergency/expenses;
+const insuranceCoverage=insurance/(income*12*10);
+
+let score=0;
+if(savingsRate>=40)score+=30;else if(savingsRate>=30)score+=25;else if(savingsRate>=20)score+=20;else if(savingsRate>=10)score+=10;
+if(emergencyMonths>=6)score+=25;else if(emergencyMonths>=3)score+=15;else score+=5;
+if(insuranceCoverage>=1)score+=20;else if(insuranceCoverage>=0.5)score+=10;
+if(emi/income<=0.3)score+=25;else if(emi/income<=0.4)score+=15;
+
+const maxEMI=income*0.4-emi;
+const rate=8.5/12/100;
+const tenure=20*12;
+const maxLoan=(maxEMI*(Math.pow(1+rate,tenure)-1))/(rate*Math.pow(1+rate,tenure));
+const maxCapacity=maxLoan+(savings*12);
+
+let timeline='';
+if(score>=80)timeline='Ready NOW - Start investing';
+else if(score>=60)timeline='3-6 months preparation';
+else if(score>=40)timeline='6-12 months preparation';
+else timeline='1-2 years preparation needed';
+
+let strengths='',improvements='';
+if(savingsRate>=30)strengths+='✅ High savings rate ('+savingsRate.toFixed(1)+'%)<br>';
+if(emergencyMonths>=6)strengths+='✅ Strong emergency fund ('+emergencyMonths.toFixed(1)+' months)<br>';
+if(insuranceCoverage>=1)strengths+='✅ Adequate insurance coverage<br>';
+if(emi/income<=0.3)strengths+='✅ Low debt burden<br>';
+
+if(savingsRate<20)improvements+='⚠️ Increase savings rate (target 30%+)<br>';
+if(emergencyMonths<6)improvements+='⚠️ Build emergency fund (6 months expenses)<br>';
+if(insuranceCoverage<0.5)improvements+='⚠️ Increase insurance coverage<br>';
+if(emi/income>0.4)improvements+='⚠️ Reduce debt burden (EMI < 40% income)<br>';
+
+document.getElementById('readinessScore').textContent=score+'/100';
+document.getElementById('readinessCapacity').textContent=formatCurrency(Math.round(maxCapacity));
+document.getElementById('readinessTimeline').textContent=timeline;
+document.getElementById('readinessStrengths').innerHTML=strengths||'✅ Good financial health';
+document.getElementById('readinessImprovements').innerHTML=improvements||'✅ All areas strong';
+document.getElementById('readinessResult').style.display='block';
+}
+
+// 60-YEAR PROJECTION
+function calculate60Year(){
+const invest=parseFloat(document.getElementById('proj60Invest').value);
+const cagr=parseFloat(document.getElementById('proj60Zone').value)/100;
+const years=parseInt(document.getElementById('proj60Years').value);
+
+const y10=invest*Math.pow(1+cagr,10);
+const y20=invest*Math.pow(1+cagr,20);
+const y30=invest*Math.pow(1+cagr,30);
+const y40=invest*Math.pow(1+cagr,40);
+const y50=invest*Math.pow(1+cagr,50);
+const y60=invest*Math.pow(1+cagr,Math.min(years,60));
+const roi=((y60-invest)/invest)*100;
+const multiplier=y60/invest;
+
+document.getElementById('proj60Y10').textContent=formatCurrency(Math.round(y10));
+document.getElementById('proj60Y20').textContent=formatCurrency(Math.round(y20));
+document.getElementById('proj60Y30').textContent=formatCurrency(Math.round(y30));
+document.getElementById('proj60Y40').textContent=formatCurrency(Math.round(y40));
+document.getElementById('proj60Y50').textContent=formatCurrency(Math.round(y50));
+document.getElementById('proj60Y60').textContent=formatCurrency(Math.round(y60));
+document.getElementById('proj60ROI').textContent=roi.toFixed(1)+'%';
+document.getElementById('proj60Multiplier').textContent=multiplier.toFixed(1)+'x';
+document.getElementById('proj60Result').style.display='block';
+}
+
+// ROI COMPARISON
+function calculateROICompare(){
+const invest=parseFloat(document.getElementById('roiCompareInvest').value);
+const rate1=parseFloat(document.getElementById('roiCompare1').value)/100;
+const rate2=parseFloat(document.getElementById('roiCompare2').value)/100;
+const years=parseInt(document.getElementById('roiCompareYears').value);
+
+const final1=invest*Math.pow(1+rate1,years);
+const final2=invest*Math.pow(1+rate2,years);
+const diff=final1-final2;
+const winner=final1>final2?'Option 1 Wins! 🏆':'Option 2 Wins! 🏆';
+
+document.getElementById('roiCompare1Final').textContent=formatCurrency(Math.round(final1));
+document.getElementById('roiCompare2Final').textContent=formatCurrency(Math.round(final2));
+document.getElementById('roiCompareDiff').textContent=formatCurrency(Math.round(Math.abs(diff)));
+document.getElementById('roiCompareWinner').textContent=winner;
+document.getElementById('roiCompareResult').style.display='block';
+}
+
+// RISK-ADJUSTED RETURN
+function calculateRiskAdjusted(){
+const returnRate=parseFloat(document.getElementById('riskReturn').value)/100;
+const riskFree=parseFloat(document.getElementById('riskFree').value)/100;
+const riskLevel=parseInt(document.getElementById('riskLevel').value);
+const invest=parseFloat(document.getElementById('riskInvest').value);
+
+const volatility=riskLevel*0.02;
+const sharpe=(returnRate-riskFree)/volatility;
+const riskAdjusted=returnRate-(riskLevel*0.01);
+const riskAdjustedValue=invest*Math.pow(1+riskAdjusted,10);
+
+let grade='';
+if(sharpe>=1.5)grade='A+ Excellent';
+else if(sharpe>=1)grade='A Good';
+else if(sharpe>=0.75)grade='B Average';
+else if(sharpe>=0.5)grade='C Below Average';
+else grade='D Poor';
+
+document.getElementById('sharpeRatio').textContent=sharpe.toFixed(2);
+document.getElementById('riskAdjustedReturn').textContent=(riskAdjusted*100).toFixed(2)+'%';
+document.getElementById('riskAdjustedValue').textContent=formatCurrency(Math.round(riskAdjustedValue));
+document.getElementById('investmentGrade').textContent=grade;
+document.getElementById('riskResult').style.display='block';
+}
+
+// STAKEHOLDER ROI
+function calculateStakeholderROI(){
+const type=document.getElementById('stakeholderType').value;
+const invest=parseFloat(document.getElementById('stakeholderInvest').value);
+const years=parseInt(document.getElementById('stakeholderYears').value);
+
+const rates={
+'first-time':{cagr:0.15,risk:'Low'},
+'small':{cagr:0.20,risk:'Low-Medium'},
+'medium':{cagr:0.22,risk:'Medium'},
+'developer':{cagr:0.40,risk:'High'},
+'nri':{cagr:0.22,risk:'Low'},
+'commercial':{cagr:0.18,risk:'Medium'},
+'speculator':{cagr:0.30,risk:'High'},
+'legacy':{cagr:0.18,risk:'Low-Medium'}
+};
+
+const data=rates[type];
+const final=invest*Math.pow(1+data.cagr,years);
+const profit=final-invest;
+const multiple=final/invest;
+
+document.getElementById('stakeholderFinal').textContent=formatCurrency(Math.round(final));
+document.getElementById('stakeholderProfit').textContent=formatCurrency(Math.round(profit));
+document.getElementById('stakeholderMultiple').textContent=multiple.toFixed(1)+'x';
+document.getElementById('stakeholderAnnual').textContent=(data.cagr*100).toFixed(1)+'% CAGR';
+document.getElementById('stakeholderRisk').textContent=data.risk;
+document.getElementById('stakeholderResult').style.display='block';
+}
+
+// LEVERAGE CALCULATOR
+function calculateLeverage(){
+const property=parseFloat(document.getElementById('leverageProperty').value);
+const down=parseFloat(document.getElementById('leverageDown').value);
+const rate=parseFloat(document.getElementById('leverageRate').value)/100/12;
+const appr=parseFloat(document.getElementById('leverageAppr').value)/100;
+const years=parseInt(document.getElementById('leverageYears').value);
+
+const loan=property-down;
+const months=years*12;
+const emi=(loan*rate*Math.pow(1+rate,months))/(Math.pow(1+rate,months)-1);
+const totalPayment=emi*months;
+const totalInterest=totalPayment-loan;
+const futureValue=property*Math.pow(1+appr,years);
+const netProfit=futureValue-totalPayment;
+const roiOnDown=(netProfit/down)*100;
+const leverageMultiple=roiOnDown/(appr*100);
+
+document.getElementById('leverageFutureValue').textContent=formatCurrency(Math.round(futureValue));
+document.getElementById('leverageTotalInterest').textContent=formatCurrency(Math.round(totalInterest));
+document.getElementById('leverageNetProfit').textContent=formatCurrency(Math.round(netProfit));
+document.getElementById('leverageROI').textContent=roiOnDown.toFixed(1)+'%';
+document.getElementById('leverageMultiplier').textContent=leverageMultiple.toFixed(1)+'x';
+document.getElementById('leverageResult').style.display='block';
+}
+
+// INIT
+window.addEventListener('load',()=>{
+console.log('🎯 Complete Stakeholder Decision Intelligence Platform Loaded!');
+console.log('📊 7 modules active with 60-year vision');
+console.log('🧮 6 advanced calculators ready');
+});
+</script>
+
+</body>
+</html>
