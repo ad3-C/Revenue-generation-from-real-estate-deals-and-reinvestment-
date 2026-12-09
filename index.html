@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💼 Jaipur Real Estate - Execution & Revenue Intelligence Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--primary:#667eea;--secondary:#764ba2;--success:#28a745;--warning:#ffc107;--danger:#dc3545;--info:#17a2b8;--dark:#2d3748;--light:#f8f9fa;--gold:#ffd700;--gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--wealth-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);--elite-gradient:linear-gradient(135deg,#fa709a 0%,#fee140 100%);--tech-gradient:linear-gradient(135deg,#30cfd0 0%,#330867 100%);--freedom-gradient:linear-gradient(135deg,#a8edea 0%,#fed6e3 100%);--execution-gradient:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);--revenue-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 50%,#fee140 100%)}
+body{background:var(--gradient);min-height:100vh;padding:15px;color:#333}
+.container{max-width:1600px;margin:0 auto}
+
+header{text-align:center;color:white;padding:30px 20px;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,0.2);position:relative;overflow:hidden}
+header::before{content:'💼';position:absolute;font-size:12rem;opacity:0.08;right:-30px;top:-40px;animation:float 10s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+header h1{font-size:2.3rem;margin-bottom:8px;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+header p{font-size:1rem;opacity:0.95;position:relative;z-index:1}
+.subtitle{font-size:0.85rem;margin-top:8px;opacity:0.8;font-style:italic;position:relative;z-index:1}
+.live-indicator{display:inline-block;padding:5px 14px;background:var(--success);color:white;border-radius:15px;font-size:0.75rem;margin-top:10px;animation:pulse 2s infinite;position:relative;z-index:1}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(40,167,69,0.7)}50%{opacity:0.8;box-shadow:0 0 0 10px rgba(40,167,69,0)}}
+
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:white;padding:12px;border-radius:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer;border-top:3px solid var(--primary)}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+.stat-card .number{font-size:1.3rem;font-weight:bold;color:var(--primary)}
+.stat-card .label{color:#666;font-size:0.7rem;margin-top:3px}
+.stat-card.green{border-top-color:var(--success)}.stat-card.green .number{color:var(--success)}
+.stat-card.orange{border-top-color:#fd7e14}.stat-card.orange .number{color:#fd7e14}
+.stat-card.gold{border-top-color:var(--gold)}.stat-card.gold .number{color:#b8860b}
+
+.main-nav{background:white;padding:12px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow-x:auto}
+.nav-tabs{display:flex;gap:6px;min-width:max-content}
+.nav-tab{padding:9px 14px;background:var(--light);color:var(--dark);border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.8rem;font-weight:500;border:2px solid transparent;white-space:nowrap}
+.nav-tab:hover{background:#e9ecef;transform:translateY(-2px)}
+.nav-tab.active{background:var(--gradient);color:white;box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.nav-tab.execution{background:var(--execution-gradient);color:white}
+.nav-tab.execution.active{box-shadow:0 4px 12px rgba(17,153,142,0.6)}
+.nav-tab.revenue{background:var(--revenue-gradient);color:white}
+.nav-tab.revenue.active{box-shadow:0 4px 12px rgba(240,147,250,0.6)}
+
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+.section-card{background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.section-card h2{color:var(--primary);margin-bottom:15px;font-size:1.4rem;border-bottom:2px solid #f0f0f0;padding-bottom:10px}
+.section-card h3{color:var(--dark);margin:18px 0 10px;font-size:1.1rem}
+.section-card.execution{background:linear-gradient(135deg,#f0fdf4,#fff);border:2px solid #10b981}
+.section-card.execution h2{color:#059669;border-bottom-color:#d1fae5}
+.section-card.revenue{background:linear-gradient(135deg,#fff5f7,#fff);border:2px solid #f5576c}
+.section-card.revenue h2{color:#f5576c;border-bottom-color:#ffe0e6}
+
+.execution-hero{background:var(--execution-gradient);color:white;padding:35px;border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.execution-hero::before{content:'🚀';position:absolute;font-size:20rem;opacity:0.1;right:-30px;top:-50px;animation:float 8s ease-in-out infinite}
+.execution-hero h2{color:white;font-size:2rem;margin-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.3);padding-bottom:10px;position:relative;z-index:1}
+.execution-hero .tagline{font-size:1.1rem;font-style:italic;opacity:0.95;margin-bottom:15px;position:relative;z-index:1}
+
+.revenue-hero{background:var(--revenue-gradient);color:white;padding:35px;border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.revenue-hero::before{content:'💰';position:absolute;font-size:20rem;opacity:0.1;right:-30px;top:-50px;animation:float 8s ease-in-out infinite}
+.revenue-hero h2{color:white;font-size:2rem;margin-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.3);padding-bottom:10px;position:relative;z-index:1}
+.revenue-hero .tagline{font-size:1.1rem;font-style:italic;opacity:0.95;margin-bottom:15px;position:relative;z-index:1}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
+.insight-card{background:white;padding:18px;border-radius:12px;border-left:5px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s}
+.insight-card:hover{transform:translateY(-3px);box-shadow:0 6px 15px rgba(0,0,0,0.12)}
+.insight-card.revenue{border-left-color:#f5576c}
+.insight-card.execution{border-left-color:#10b981}
+.insight-card.skill{border-left-color:var(--gold)}
+.insight-card.human{border-left-color:var(--info)}
+.insight-card h4{color:var(--dark);margin-bottom:8px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.insight-card .metric{font-size:1.3rem;font-weight:bold;margin:6px 0}
+.insight-card.revenue .metric{color:#f5576c}
+.insight-card.execution .metric{color:#059669}
+.insight-card.skill .metric{color:#b8860b}
+.insight-card.human .metric{color:var(--info)}
+.insight-card p{font-size:0.85rem;color:#555;line-height:1.6}
+
+.revenue-stream{background:linear-gradient(135deg,#fff,#f8f9fa);border-radius:12px;padding:18px;margin:12px 0;border-left:5px solid #f5576c;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.revenue-stream h4{color:#f5576c;margin-bottom:8px;font-size:1.05rem}
+.revenue-stream .potential{font-size:1.4rem;font-weight:bold;color:var(--success);margin:8px 0}
+.revenue-stream .details{font-size:0.85rem;color:#555;line-height:1.6}
+
+.skill-tree{background:white;border-radius:12px;padding:18px;margin:12px 0;border:2px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.skill-tree h4{color:#b8860b;margin-bottom:10px;font-size:1.05rem}
+.skill-level{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px;background:#f8f9fa;border-radius:8px}
+.skill-level .level{font-weight:bold;color:var(--primary);min-width:80px}
+.skill-level .skill-name{flex:1;font-size:0.9rem}
+.skill-level .progress{width:100px;height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden}
+.skill-level .progress-bar{height:100%;background:var(--gradient);border-radius:4px}
+
+.action-plan{background:linear-gradient(135deg,#f0fdf4,#fff);border-radius:12px;padding:18px;margin:12px 0;border-left:5px solid #10b981}
+.action-plan h4{color:#059669;margin-bottom:10px;font-size:1.05rem}
+.action-step{display:flex;gap:12px;margin:10px 0;padding:10px;background:white;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.action-step .step-num{min-width:30px;height:30px;background:var(--execution-gradient);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem}
+.action-step .step-content{flex:1}
+.action-step .step-title{font-weight:600;color:var(--dark);margin-bottom:4px}
+.action-step .step-desc{font-size:0.85rem;color:#555;line-height:1.5}
+
+.checklist{list-style:none;margin:12px 0}
+.checklist li{padding:8px 12px;background:#f8f9fa;margin-bottom:6px;border-radius:8px;border-left:3px solid var(--success);font-size:0.85rem;display:flex;align-items:center;gap:8px}
+.checklist li::before{content:'✅';font-size:1rem}
+.checklist li.warning{border-left-color:var(--warning)}.checklist li.warning::before{content:'⚠️'}
+.checklist li.critical{border-left-color:var(--danger)}.checklist li.critical::before{content:'🚨'}
+
+.comparison-table{width:100%;border-collapse:collapse;margin:15px 0;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.comparison-table th{background:var(--gradient);color:white;padding:10px;text-align:left;font-size:0.85rem}
+.comparison-table td{padding:10px;border-bottom:1px solid #f0f0f0;font-size:0.85rem}
+.comparison-table tr:hover{background:#f8f9fa}
+.comparison-table .winner{background:#d4edda;font-weight:bold;color:#155724}
+.comparison-table .loser{background:#f8d7da;color:#721c24}
+
+.calculator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.calc-box{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);border-radius:15px;padding:20px}
+.calc-box.execution{background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
+.calc-box.revenue{background:linear-gradient(135deg,#fff5f7,#ffe0e6)}
+.calc-box h3{color:var(--dark);margin-bottom:15px;text-align:center}
+.calc-input{margin-bottom:10px}
+.calc-input label{display:block;font-size:0.85rem;color:#555;margin-bottom:4px;font-weight:600}
+.calc-input input,.calc-input select{width:100%;padding:9px;border:2px solid #e0e0e0;border-radius:8px;font-size:0.9rem;background:white}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--primary)}
+.calc-btn{width:100%;padding:11px;background:var(--gradient);color:white;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;margin-top:8px;transition:all 0.3s}
+.calc-btn.execution{background:var(--execution-gradient)}
+.calc-btn.revenue{background:var(--revenue-gradient)}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.calc-result{margin-top:12px;padding:12px;background:white;border-radius:10px;border-left:4px solid var(--success)}
+.calc-result.execution{border-left-color:#10b981}
+.calc-result.revenue{border-left-color:#f5576c}
+.calc-result .big-number{font-size:1.5rem;font-weight:bold;color:var(--success)}
+.calc-result.execution .big-number{color:#059669}
+.calc-result.revenue .big-number{color:#f5576c}
+.calc-result .detail{font-size:0.82rem;color:#666;margin:3px 0}
+
+footer{text-align:center;color:white;padding:20px;margin-top:30px;opacity:0.9;font-size:0.82rem}
+
+@media(max-width:768px){
+header h1{font-size:1.5rem}
+.nav-tab{padding:7px 10px;font-size:0.75rem}
+.section-card{padding:15px}
+.execution-hero h2,.revenue-hero h2{font-size:1.4rem}
+}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>💼 Execution & Revenue Intelligence Platform</h1>
+<p>Revenue Generation • Reinvestment • Skills • Master Planning • Human Integration • Actionable Execution</p>
+<p class="subtitle">✨ "Information se action tak, action se wealth tak - complete execution blueprint" ✨</p>
+<div class="live-indicator">🔴 LIVE • December 09, 2026 • Complete Execution Framework 🇮🇳</div>
+</header>
+
+<div class="stats-bar">
+<div class="stat-card green"><div class="number">12</div><div class="label">Revenue Streams</div></div>
+<div class="stat-card"><div class="number">8</div><div class="label">Reinvestment Models</div></div>
+<div class="stat-card gold"><div class="number">25+</div><div class="label">Critical Skills</div></div>
+<div class="stat-card green"><div class="number">50+</div><div class="label">Action Steps</div></div>
+<div class="stat-card"><div class="number">100%</div><div class="label">Human-Centric</div></div>
+<div class="stat-card orange"><div class="number">A-Z</div><div class="label">Complete Process</div></div>
+</div>
+
+<div class="main-nav">
+<div class="nav-tabs">
+<div class="nav-tab revenue active" data-tab="revenue">💰 Revenue Generation</div>
+<div class="nav-tab execution" data-tab="reinvestment">🔄 Reinvestment</div>
+<div class="nav-tab" data-tab="skills">🎯 Skills Development</div>
+<div class="nav-tab execution" data-tab="masterplan">📋 Master Plan Execution</div>
+<div class="nav-tab" data-tab="residential">🏘️ Residential Development</div>
+<div class="nav-tab execution" data-tab="actionplan">🚀 Action Plans</div>
+<div class="nav-tab" data-tab="human">👥 Human Integration</div>
+<div class="nav-tab revenue" data-tab="calculators">🧮 Revenue Calculators</div>
+</div>
+</div>
+
+<!-- ============ REVENUE GENERATION TAB ============ -->
+<div id="tab-revenue" class="tab-content active">
+
+<div class="revenue-hero">
+<h2>💰 Revenue Generation Models - 12 Proven Streams</h2>
+<div class="tagline">"Ek property se 12 tarike se paisa kamayein - diversified income, maximum wealth"</div>
+<p style="position:relative;z-index:1;line-height:1.7;opacity:0.95">
+Real estate me sirf property bech ke paisa nahi kamate - <strong>multiple revenue streams</strong> banate hain. Yeh section aapko 12 proven models batayega jo aapki income ko <strong>10x-100x</strong> kar sakte hain.
+</p>
+</div>
+
+<div class="section-card revenue">
+<h2>🎯 12 Revenue Generation Models</h2>
+
+<div class="revenue-stream">
+<h4>1️⃣ Property Flipping (Buy-Renovate-Sell)</h4>
+<div class="potential">₹15-50 Lakh per deal • 6-12 month cycle</div>
+<div class="details">
+<strong>Process:</strong> Undervalued property kharido → Renovate karo (15-20% cost) → 25-40% profit me becho<br>
+<strong>Best For:</strong> Jagatpura, Ajmer Road, Tonk Road (high demand areas)<br>
+<strong>Capital Needed:</strong> ₹25-50 Lakh<br>
+<strong>Skills Required:</strong> Market analysis, negotiation, renovation management<br>
+<strong>Risk Level:</strong> Medium (market dependent)<br>
+<strong>Success Rate:</strong> 70-80% with proper research
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>2️⃣ Rental Income (Passive Cash Flow)</h4>
+<div class="potential">₹15,000-2 Lakh/month • Lifetime income</div>
+<div class="details">
+<strong>Process:</strong> Property kharido → Rent pe do → Monthly income + appreciation<br>
+<strong>Best For:</strong> Residential (2-3 BHK), Commercial (offices, shops)<br>
+<strong>Capital Needed:</strong> ₹30 Lakh - ₹5 Cr<br>
+<strong>Rental Yield:</strong> Residential 2.5-3.5% | Commercial 6-9%<br>
+<strong>Skills Required:</strong> Property management, tenant screening<br>
+<strong>Risk Level:</strong> Low (stable income)<br>
+<strong>Success Rate:</strong> 90%+ in good locations
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>3️⃣ Real Estate Brokerage (Commission Based)</h4>
+<div class="potential">₹50,000-5 Lakh per deal • No capital needed</div>
+<div class="details">
+<strong>Process:</strong> Buyer-seller connect karo → 1-2% commission lo<br>
+<strong>Best For:</strong> Jagatpura, Vaishali Nagar, Mansarovar (high transaction volume)<br>
+<strong>Capital Needed:</strong> ₹2-5 Lakh (marketing, office)<br>
+<strong>Average Deal Size:</strong> ₹50 Lakh - ₹2 Cr<br>
+<strong>Commission:</strong> 1-2% from both sides = 2-4% total<br>
+<strong>Skills Required:</strong> Sales, negotiation, market knowledge, networking<br>
+<strong>Risk Level:</strong> Low (no inventory risk)<br>
+<strong>Success Rate:</strong> 60-70% with consistent effort
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>4️⃣ Land Development (Plotting)</h4>
+<div class="potential">₹1-10 Cr per project • 2-3 year cycle</div>
+<div class="details">
+<strong>Process:</strong> Large land kharido → Layout approve karwao → Plots me divide karo → Sell karo<br>
+<strong>Best For:</strong> Delhi Road, Ajmer Road, Satellite towns (25-50 km from center)<br>
+<strong>Capital Needed:</strong> ₹2-10 Cr<br>
+<strong>Profit Margin:</strong> 40-60% after all costs<br>
+<strong>Skills Required:</strong> Land acquisition, legal approvals, project management<br>
+<strong>Risk Level:</strong> High (regulatory, market)<br>
+<strong>Success Rate:</strong> 50-60% (requires expertise)
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>5️⃣ Apartment Development (Builder Model)</h4>
+<div class="potential">₹5-50 Cr per project • 3-5 year cycle</div>
+<div class="details">
+<strong>Process:</strong> Land kharido/JDA → Construction → Sell flats → Handover<br>
+<strong>Best For:</strong> Jagatpura, Ajmer Road, Tonk Road (high demand)<br>
+<strong>Capital Needed:</strong> ₹10-100 Cr<br>
+<strong>Profit Margin:</strong> 25-40% after all costs<br>
+<strong>Skills Required:</strong> Full real estate expertise, team management, financing<br>
+<strong>Risk Level:</strong> Very High (capital intensive)<br>
+<strong>Success Rate:</strong> 40-50% (established builders only)
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>6️⃣ Commercial Leasing (Long-term Income)</h4>
+<div class="potential">₹50,000-10 Lakh/month • 5-9 year leases</div>
+<div class="details">
+<strong>Process:</strong> Commercial property kharido → Corporate tenants → Long-term lease<br>
+<strong>Best For:</strong> C-Scheme, Malviya Nagar, IT Parks<br>
+<strong>Capital Needed:</strong> ₹1-10 Cr<br>
+<strong>Rental Yield:</strong> 7-10% (much higher than residential)<br>
+<strong>Skills Required:</strong> B2B sales, property management<br>
+<strong>Risk Level:</strong> Low-Medium (tenant retention)<br>
+<strong>Success Rate:</strong> 80%+ in prime locations
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>7️⃣ Joint Development (JDA Model)</h4>
+<div class="potential">₹2-20 Cr per project • Land owner gets 40-50%</div>
+<div class="details">
+<strong>Process:</strong> Land owner + Builder partner → Development → Profit share<br>
+<strong>Best For:</strong> Land owners with large parcels (5+ bigha)<br>
+<strong>Capital Needed:</strong> Zero (if you have land)<br>
+<strong>Profit Share:</strong> Land owner 40-50% | Builder 50-60%<br>
+<strong>Skills Required:</strong> Negotiation, legal knowledge<br>
+<strong>Risk Level:</strong> Low (no capital risk for land owner)<br>
+<strong>Success Rate:</strong> 70-80% with right builder partner
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>8️⃣ Real Estate Investment Trust (REITs)</h4>
+<div class="potential">8-12% annual returns • Liquid investment</div>
+<div class="details">
+<strong>Process:</strong> REIT units kharido → Dividend income + appreciation<br>
+<strong>Best For:</strong> Small investors (₹50,000+)<br>
+<strong>Capital Needed:</strong> ₹50,000+<br>
+<strong>Returns:</strong> 8-12% (dividend + appreciation)<br>
+<strong>Skills Required:</strong> Basic investment knowledge<br>
+<strong>Risk Level:</strong> Low-Medium (market linked)<br>
+<strong>Success Rate:</strong> 85%+ (professional managed)
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>9️⃣ Property Management Services</h4>
+<div class="potential">₹30,000-2 Lakh/month • Recurring income</div>
+<div class="details">
+<strong>Process:</strong> NRI/absentee owners ki properties manage karo → 5-10% of rental<br>
+<strong>Best For:</strong> Vaishali Nagar, Mansarovar, Jagatpura (high NRI ownership)<br>
+<strong>Capital Needed:</strong> ₹1-2 Lakh<br>
+<strong>Services:</strong> Tenant finding, rent collection, maintenance, legal<br>
+<strong>Skills Required:</strong> Property management, customer service<br>
+<strong>Risk Level:</strong> Very Low<br>
+<strong>Success Rate:</strong> 90%+ with good service
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>🔟 Real Estate Consulting & Advisory</h4>
+<div class="potential">₹50,000-5 Lakh per project • Fee-based</div>
+<div class="details">
+<strong>Process:</strong> Investors ko expert advice do → Fee charge karo<br>
+<strong>Best For:</strong> Experienced professionals (10+ years)<br>
+<strong>Capital Needed:</strong> Zero (knowledge based)<br>
+<strong>Services:</strong> Investment strategy, due diligence, market analysis<br>
+<strong>Skills Required:</strong> Deep market knowledge, analytical skills<br>
+<strong>Risk Level:</strong> Zero (no capital risk)<br>
+<strong>Success Rate:</strong> 75%+ with proven track record
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>1️⃣1️⃣ Fractional Ownership Platform</h4>
+<div class="potential">₹1-5 Lakh/month • Platform fees</div>
+<div class="details">
+<strong>Process:</strong> Premium properties ko fractions me divide karo → Investors ko sell karo → Management fees<br>
+<strong>Best For:</strong> Tech-savvy entrepreneurs<br>
+<strong>Capital Needed:</strong> ₹10-50 Lakh (platform development)<br>
+<strong>Revenue Model:</strong> 2-3% platform fee + 1% annual management<br>
+<strong>Skills Required:</strong> Technology, legal, marketing<br>
+<strong>Risk Level:</strong> Medium (regulatory compliance)<br>
+<strong>Success Rate:</strong> 40-50% (requires scale)
+</div>
+</div>
+
+<div class="revenue-stream">
+<h4>1️⃣2️⃣ Real Estate Education & Training</h4>
+<div class="potential">₹1-10 Lakh/month • Course fees</div>
+<div class="details">
+<strong>Process:</strong> Real estate courses sikhaao → Students se fees lo<br>
+<strong>Best For:</strong> Experienced professionals (15+ years)<br>
+<strong>Capital Needed:</strong> ₹2-5 Lakh (content creation)<br>
+<strong>Revenue Model:</strong> ₹5,000-50,000 per student<br>
+<strong>Skills Required:</strong> Teaching, content creation, marketing<br>
+<strong>Risk Level:</strong> Low<br>
+<strong>Success Rate:</strong> 60-70% with good content
+</div>
+</div>
+
+<h3 style="margin-top:25px">📊 Revenue Model Comparison</h3>
+<table class="comparison-table">
+<thead><tr><th>Model</th><th>Capital Needed</th><th>Risk</th><th>Time to Income</th><th>Scalability</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td>Property Flipping</td><td>₹25-50L</td><td>Medium</td><td>6-12 months</td><td>Medium</td><td class="winner">Active investors</td></tr>
+<tr><td>Rental Income</td><td>₹30L-5Cr</td><td>Low</td><td>1-3 months</td><td>Low</td><td class="winner">Passive income seekers</td></tr>
+<tr><td>Brokerage</td><td>₹2-5L</td><td>Low</td><td>1-3 months</td><td>High</td><td class="winner">Sales-oriented people</td></tr>
+<tr><td>Land Development</td><td>₹2-10Cr</td><td>High</td><td>2-3 years</td><td>High</td><td>Experienced developers</td></tr>
+<tr><td>Apartment Development</td><td>₹10-100Cr</td><td>Very High</td><td>3-5 years</td><td>Very High</td><td>Large builders</td></tr>
+<tr><td>Commercial Leasing</td><td>₹1-10Cr</td><td>Low-Med</td><td>1-3 months</td><td>Medium</td><td class="winner">Long-term investors</td></tr>
+<tr><td>Joint Development</td><td>Zero (land)</td><td>Low</td><td>2-3 years</td><td>Medium</td><td class="winner">Land owners</td></tr>
+<tr><td>REITs</td><td>₹50K+</td><td>Low-Med</td><td>Immediate</td><td>High</td><td class="winner">Small investors</td></tr>
+<tr><td>Property Management</td><td>₹1-2L</td><td>Very Low</td><td>1-2 months</td><td>High</td><td class="winner">Service-oriented</td></tr>
+<tr><td>Consulting</td><td>Zero</td><td>Zero</td><td>1-2 months</td><td>Medium</td><td class="winner">Experts</td></tr>
+<tr><td>Fractional Platform</td><td>₹10-50L</td><td>Medium</td><td>6-12 months</td><td>Very High</td><td>Tech entrepreneurs</td></tr>
+<tr><td>Education</td><td>₹2-5L</td><td>Low</td><td>2-3 months</td><td>High</td><td class="winner">Knowledge sharers</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ============ REINVESTMENT TAB ============ -->
+<div id="tab-reinvestment" class="tab-content">
+
+<div class="execution-hero">
+<h2>🔄 Reinvestment Strategies - Compound Wealth Creation</h2>
+<div class="tagline">"Paisa kamana pehla step, usse reinvest karna dusra step - yeh hai wealth creation ka secret"</div>
+<p style="position:relative;z-index:1;line-height:1.7;opacity:0.95">
+Jab aap profit kamate hain, usse kharch nahi karna - <strong>reinvest karna</strong> hai. Yeh section batayega ki kaise aap apne profits ko <strong>smartly reinvest</strong> karke exponential wealth create kar sakte hain.
+</p>
+</div>
+
+<div class="section-card execution">
+<h2>💎 8 Reinvestment Models</h2>
+
+<div class="insight-grid">
+<div class="insight-card execution">
+<h4>🔄 Model 1: Compound Property Growth</h4>
+<div class="metric">Profit → Next Property</div>
+<p><strong>Strategy:</strong> Property 1 ka profit → Property 2 ki down payment → Property 2 ka profit → Property 3...<br><br>
+<strong>Example:</strong><br>
+• Property 1: ₹50L → Sell @ ₹70L (Profit ₹20L)<br>
+• Property 2: ₹70L + ₹20L profit = ₹90L → Sell @ ₹1.2Cr (Profit ₹30L)<br>
+• Property 3: ₹1.2Cr + ₹30L = ₹1.5Cr → Sell @ ₹2Cr (Profit ₹50L)<br><br>
+<strong>Result:</strong> 10 saal me ₹50L → ₹5Cr+ portfolio</p>
+</div>
+
+<div class="insight-card execution">
+<h4>🏢 Model 2: Diversification Strategy</h4>
+<div class="metric">Multiple Asset Types</div>
+<p><strong>Strategy:</strong> Profits ko different asset classes me divide karo<br><br>
+<strong>Allocation:</strong><br>
+• 50% → Next property (core business)<br>
+• 20% → Stocks/Mutual funds (liquidity)<br>
+• 15% → Gold (hedge)<br>
+• 10% → Fixed deposits (emergency)<br>
+• 5% → Learning/Skills (self-investment)<br><br>
+<strong>Benefit:</strong> Risk diversification + multiple income streams</p>
+</div>
+
+<div class="insight-card execution">
+<h4>📈 Model 3: Geographic Expansion</h4>
+<div class="metric">New Markets</div>
+<p><strong>Strategy:</strong> Jaipur me success ke baad, doosre cities me expand karo<br><br>
+<strong>Progression:</strong><br>
+• Phase 1: Jaipur (master karo)<br>
+• Phase 2: Delhi NCR, Mumbai, Bangalore (tier-1)<br>
+• Phase 3: International (Dubai, Singapore)<br><br>
+<strong>Benefit:</strong> Market risk reduce + higher returns</p>
+</div>
+
+<div class="insight-card execution">
+<h4>🏗️ Model 4: Vertical Integration</h4>
+<div class="metric">Control Value Chain</div>
+<p><strong>Strategy:</strong> Real estate value chain ke multiple segments me enter karo<br><br>
+<strong>Segments:</strong><br>
+• Land acquisition<br>
+• Development/Construction<br>
+• Marketing/Sales<br>
+• Property management<br>
+• Financing<br><br>
+<strong>Benefit:</strong> Har stage pe profit capture + cost control</p>
+</div>
+
+<div class="insight-card execution">
+<h4>💼 Model 5: Business Reinvestment</h4>
+<div class="metric">Scale Operations</div>
+<p><strong>Strategy:</strong> Profits ko business expansion me lagao<br><br>
+<strong>Uses:</strong><br>
+• Team hiring (sales, marketing, legal)<br>
+• Technology (CRM, website, apps)<br>
+• Marketing (ads, branding)<br>
+• Office infrastructure<br>
+• Training & development<br><br>
+<strong>Benefit:</strong> Business scale up → higher profits</p>
+</div>
+
+<div class="insight-card execution">
+<h4>🎓 Model 6: Knowledge Investment</h4>
+<div class="metric">Self-Development</div>
+<p><strong>Strategy:</strong> 10% profits ko learning pe invest karo<br><br>
+<strong>Investments:</strong><br>
+• Courses (real estate, finance, law)<br>
+• Certifications (RERA, valuation)<br>
+• Conferences & networking<br>
+• Books & subscriptions<br>
+• Mentorship programs<br><br>
+<strong>Benefit:</strong> Better decisions → higher returns</p>
+</div>
+
+<div class="insight-card execution">
+<h4>🤝 Model 7: Strategic Partnerships</h4>
+<div class="metric">Leverage Others</div>
+<p><strong>Strategy:</strong> Profits ko partnerships me invest karo<br><br>
+<strong>Partnerships:</strong><br>
+• Joint ventures with builders<br>
+• Land pooling with owners<br>
+• Investor groups (syndicates)<br>
+• Franchise models<br>
+• Equity investments in startups<br><br>
+<strong>Benefit:</strong> Access to bigger deals + shared risk</p>
+</div>
+
+<div class="insight-card execution">
+<h4>🏦 Model 8: Debt Leverage</h4>
+<div class="metric">OPM (Other People's Money)</div>
+<p><strong>Strategy:</strong> Profits ko down payment ke roop me use karke larger loans lo<br><br>
+<strong>Example:</strong><br>
+• Profit: ₹20L<br>
+• Use as down payment for ₹1Cr property (20%)<br>
+• Loan: ₹80L @ 8.5%<br>
+• Property appreciates 15% = ₹15L profit<br>
+• ROI on ₹20L = 75% (not 15%)<br><br>
+<strong>Benefit:</strong> Leverage amplifies returns</p>
+</div>
+</div>
+
+<h3 style="margin-top:25px">📊 Reinvestment Calculator</h3>
+<div class="calculator-grid">
+<div class="calc-box execution">
+<h3>🔄 Compound Reinvestment Calculator</h3>
+<div class="calc-input"><label>Initial Investment (₹)</label><input type="number" id="reinvestInitial" value="5000000"></div>
+<div class="calc-input"><label>Annual Return (%)</label><input type="number" id="reinvestReturn" value="20" step="0.5"></div>
+<div class="calc-input"><label>Reinvestment Rate (%)</label><input type="number" id="reinvestRate" value="80" step="5"></div>
+<div class="calc-input"><label>Years</label><input type="number" id="reinvestYears" value="10"></div>
+<button class="calc-btn execution" onclick="calculateReinvestment()">🔄 Calculate</button>
+<div class="calc-result execution" id="reinvestResult" style="display:none">
+<div class="detail">💰 Final Portfolio Value:</div><div class="big-number" id="reinvestFinal">₹0</div>
+<div class="detail">💵 Total Profit Generated:</div><div class="big-number" id="reinvestProfit">₹0</div>
+<div class="detail">📈 Wealth Multiplier:</div><div class="big-number" id="reinvestMultiplier">0x</div>
+<div class="detail">🎯 Number of Properties (Est):</div><div class="big-number" id="reinvestProperties">0</div>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top:25px">✅ Reinvestment Checklist</h3>
+<ul class="checklist">
+<li>✅ Har profit ka 80% reinvest karo (20% lifestyle ke liye)</li>
+<li>✅ Diversification maintain karo (ek hi asset type me sab mat lagao)</li>
+<li>✅ Emergency fund alag rakho (6 months expenses)</li>
+<li>✅ Insurance coverage adequate rakho</li>
+<li>✅ Tax planning karo (reinvestment se tax save karo)</li>
+<li>✅ Regular portfolio review karo (quarterly)</li>
+<li>✅ Professional advice lo (CA, financial advisor)</li>
+<li class="warning">⚠️ Over-leverage se bacho (EMI < 40% income)</li>
+<li class="critical">🚨 Emotional decisions mat lo - data driven raho</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ SKILLS TAB ============ -->
+<div id="tab-skills" class="tab-content">
+<div class="section-card">
+<h2>🎯 25+ Critical Skills for Real Estate Success</h2>
+
+<h3>📊 Technical Skills</h3>
+<div class="skill-tree">
+<h4>🏗️ Technical Expertise</h4>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Market Analysis & Research</div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Property Valuation</div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Legal & Documentation</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Financial Analysis (ROI, IRR)</div><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Construction Knowledge</div><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">RERA & Regulatory Compliance</div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+</div>
+
+<div class="skill-tree">
+<h4>💼 Business Skills</h4>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Negotiation & Closing</div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Sales & Marketing</div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Networking & Relationship Building</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Project Management</div><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Team Leadership</div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Customer Service</div><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div>
+</div>
+
+<div class="skill-tree">
+<h4>🧠 Soft Skills</h4>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Communication (Hindi, English, Rajasthani)</div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Problem Solving</div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Time Management</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Stress Management</div><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Emotional Intelligence</div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Adaptability</div><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div>
+</div>
+
+<div class="skill-tree">
+<h4>💻 Technology Skills</h4>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Digital Marketing (Social Media, SEO)</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">CRM Software</div><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Data Analytics</div><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Virtual Tours & 3D Visualization</div><div class="progress"><div class="progress-bar" style="width:65%"></div></div></div>
+<div class="skill-level"><div class="level">Basic</div><div class="skill-name">AI & Machine Learning Applications</div><div class="progress"><div class="progress-bar" style="width:50%"></div></div></div>
+</div>
+
+<div class="skill-tree">
+<h4>🌍 Industry Knowledge</h4>
+<div class="skill-level"><div class="level">Expert</div><div class="skill-name">Jaipur Real Estate Market</div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+<div class="skill-level"><div class="level">Advanced</div><div class="skill-name">Rajasthan Real Estate</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">National Market Trends</div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+<div class="skill-level"><div class="level">Intermediate</div><div class="skill-name">Global Real Estate Trends</div><div class="progress"><div class="progress-bar" style="width:65%"></div></div></div>
+<div class="skill-level"><div class="level">Basic</div><div class="skill-name">International Markets</div><div class="progress"><div class="progress-bar" style="width:50%"></div></div></div>
+</div>
+
+<h3 style="margin-top:25px">🎓 Skill Development Roadmap</h3>
+<div class="action-plan">
+<h4>📅 12-Month Skill Development Plan</h4>
+<div class="action-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Month 1-2: Foundation</div><div class="step-desc">Market analysis, property valuation, legal basics. Online courses + books.</div></div></div>
+<div class="action-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Month 3-4: Technical</div><div class="step-desc">RERA compliance, financial analysis, construction basics. Certification courses.</div></div></div>
+<div class="action-step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Month 5-6: Business</div><div class="step-desc">Sales, negotiation, marketing. Mentorship + real deals practice.</div></div></div>
+<div class="action-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Month 7-8: Advanced</div><div class="step-desc">Project management, team leadership. Real project handling.</div></div></div>
+<div class="action-step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Month 9-10: Technology</div><div class="step-desc">Digital marketing, CRM, data analytics. Tools implementation.</div></div></div>
+<div class="action-step"><div class="step-num">6</div><div class="step-content"><div class="step-title">Month 11-12: Mastery</div><div class="step-desc">Industry knowledge, networking, continuous learning. Expert level.</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- ============ MASTER PLAN EXECUTION TAB ============ -->
+<div id="tab-masterplan" class="tab-content">
+<div class="section-card execution">
+<h2>📋 Master Infrastructure Development Planning - Execution Framework</h2>
+
+<div class="action-plan">
+<h4>🎯 Phase 1: Research & Analysis (Month 1-3)</h4>
+<div class="action-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Market Research</div><div class="step-desc">Jaipur ke sabhi corridors ka deep analysis. Demand-supply gap identify karo. Competition mapping.</div></div></div>
+<div class="action-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Feasibility Study</div><div class="step-desc">Technical, financial, legal feasibility. Risk assessment. ROI projections.</div></div></div>
+<div class="action-step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Master Plan Creation</div><div class="step-desc">Layout design, infrastructure planning, phasing strategy. Architect consultation.</div></div></div>
+</div>
+
+<div class="action-plan">
+<h4>🏗️ Phase 2: Land Acquisition & Approvals (Month 4-9)</h4>
+<div class="action-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Land Identification</div><div class="step-desc">Target locations me land search. Multiple options evaluate karo. Best deal negotiate karo.</div></div></div>
+<div class="action-step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Due Diligence</div><div class="step-desc">Title verification, encumbrance check, legal
